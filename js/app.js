@@ -305,3 +305,6 @@ rota();
 
 /* logo compacta em uma linha: aparece na barra de menu quando o cabeçalho grande sai da tela */
 { const mh = document.querySelector('.masthead'); const rola = () => document.body.classList.toggle('rolou', mh.getBoundingClientRect().bottom <= 0); addEventListener('scroll', rola, { passive: true }); addEventListener('resize', rola); rola(); }
+
+/* balão flutuante do WhatsApp: usa o mesmo número do contato do portal (js/ads.js) */
+{ const wa = document.getElementById('wa-flut'); if (wa) wa.href = WHATS_LINK + '?text=' + encodeURIComponent('Olá! Vim pelo portal Grande Prudente.'); }

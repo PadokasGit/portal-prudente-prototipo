@@ -416,3 +416,15 @@ body.uv-on{overflow:hidden}
 .pv-tab th{background:var(--ink);color:#fff;text-align:left;padding:10px 14px;font-size:.78rem;letter-spacing:.05em;text-transform:uppercase}
 .pv-tab td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
 @media(max-width:640px){.pv-tab th,.pv-tab td{padding:9px 10px}}
+
+/* balão flutuante do WhatsApp */
+.wa-flut{position:fixed;right:20px;bottom:22px;z-index:45;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.28),0 0 0 0 rgba(37,211,102,.5);transition:transform .18s ease,background .18s}
+.wa-flut:hover{background:#1ebe5b;transform:scale(1.07)}
+.wa-flut:focus-visible{outline:3px solid #fff;outline-offset:3px;box-shadow:0 0 0 6px #25D366}
+.wa-flut svg{display:block}
+.wa-tip{position:absolute;right:70px;top:50%;transform:translateY(-50%);background:#fff;color:#1f3a30;font-weight:700;font-size:.82rem;padding:8px 14px;border-radius:99px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .15s}
+.wa-flut:hover .wa-tip,.wa-flut:focus-visible .wa-tip{opacity:1}
+@keyframes waPulso{0%{box-shadow:0 6px 18px rgba(0,0,0,.28),0 0 0 0 rgba(37,211,102,.5)}70%,100%{box-shadow:0 6px 18px rgba(0,0,0,.28),0 0 0 16px rgba(37,211,102,0)}}
+.wa-flut{animation:waPulso 2.6s ease-out infinite}
+@media(max-width:700px){.wa-flut{right:14px;bottom:88px;width:54px;height:54px}.wa-flut svg{width:27px;height:27px}.wa-tip{display:none}}
+@media print{.wa-flut{display:none}}
