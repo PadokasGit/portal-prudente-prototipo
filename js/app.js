@@ -2,7 +2,7 @@ const $ = s => document.querySelector(s);
 const app = $('#app');
 $('#hoje').textContent = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 $('#ano').textContent = new Date().getFullYear();
-$('#menu .wrap').innerHTML = `<a href="#/" data-c="">Início</a><a href="#/ultimas" data-c="ultimas" class="mu"><i></i>Últimas de Prudente</a>` + CATS.map(c => `<a href="#/categoria/${c.slug}" data-c="${c.slug}" style="--c:${c.cor}"><i></i>${c.nome}</a>`).join('');
+$('#menu .mn').innerHTML = `<a href="#/" data-c="">Início</a><a href="#/ultimas" data-c="ultimas" class="mu"><i></i>Últimas de Prudente</a>` + CATS.map(c => `<a href="#/categoria/${c.slug}" data-c="${c.slug}" style="--c:${c.cor}"><i></i>${c.nome}</a>`).join('');
 $('#fcats').innerHTML = CATS.map(c => `<a href="#/categoria/${c.slug}">${c.nome}</a>`).join('');
 $('#busca').onsubmit = e => { e.preventDefault(); const q = $('#q').value.trim(); if (q) location.hash = '#/busca/' + encodeURIComponent(q); };
 
@@ -302,3 +302,6 @@ document.querySelector('#topad').innerHTML = slot('e01');
 addEventListener('hashchange', rota);
 addEventListener('scroll', () => { const h = document.documentElement; $('#progress').style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1) * 100) + '%'; }, { passive: true });
 rota();
+
+/* logo compacta em uma linha: aparece na barra de menu quando o cabeçalho grande sai da tela */
+{ const mh = document.querySelector('.masthead'); const rola = () => document.body.classList.toggle('rolou', mh.getBoundingClientRect().bottom <= 0); addEventListener('scroll', rola, { passive: true }); addEventListener('resize', rola); rola(); }
