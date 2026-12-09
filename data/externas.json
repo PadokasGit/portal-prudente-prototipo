@@ -1,0 +1,308 @@
+{
+ "atualizado": "2026-12-09T19:17:26.313Z",
+ "fontes": [
+  {
+   "id": "agbr",
+   "nome": "Agência Brasil",
+   "escopo": "brasil"
+  },
+  {
+   "id": "g1pol",
+   "nome": "G1",
+   "escopo": "brasil"
+  },
+  {
+   "id": "g1eco",
+   "nome": "G1",
+   "escopo": "brasil"
+  },
+  {
+   "id": "folhap",
+   "nome": "Folha",
+   "escopo": "brasil"
+  },
+  {
+   "id": "p360",
+   "nome": "Poder360",
+   "escopo": "brasil"
+  },
+  {
+   "id": "bbc",
+   "nome": "BBC News Brasil",
+   "escopo": "mundo"
+  },
+  {
+   "id": "dw",
+   "nome": "DW Brasil",
+   "escopo": "mundo"
+  },
+  {
+   "id": "g1mu",
+   "nome": "G1",
+   "escopo": "mundo"
+  },
+  {
+   "id": "folham",
+   "nome": "Folha",
+   "escopo": "mundo"
+  },
+  {
+   "id": "onu",
+   "nome": "ONU News",
+   "escopo": "mundo"
+  },
+  {
+   "id": "agint",
+   "nome": "Agência Brasil",
+   "escopo": "mundo"
+  }
+ ],
+ "brasil": [
+  {
+   "id": "682a1a19dc",
+   "titulo": "Ministro Jorge Oliveira toma posse como presidente do TCU",
+   "resumo": "Ministro do TCU Jorge Oliveira Samuel Andrade/TCU O ministro Jorge Oliveira toma posse, nesta quarta-feira (9), como presidente do Tribunal de Contas da União (TCU), e terá como vice-presidente o…",
+   "link": "https://g1.globo.com/politica/noticia/2026/12/09/ministro-jorge-oliveira-toma-posse-como-presidente-do-tcu.ghtml",
+   "fonte": "G1",
+   "fonteId": "g1pol",
+   "escopo": "brasil",
+   "data": "2026-12-09T14:04:56.000Z",
+   "imagem": "https://s2-g1.glbimg.com/Ud9pjLDjSJDz82AEa45nPV1upG0=/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/T/B/3t0vM8SMCLCEPt5tn95A/55687288797-fc7185fb8f-k.jpg",
+   "alta": true,
+   "tambem": [
+    "Folha",
+    "Poder360"
+   ],
+   "score": 6.055
+  },
+  {
+   "id": "7c71b953d4",
+   "titulo": "“Medidas atingem andar de cima”, diz Boulos sobre ajuste fiscal",
+   "resumo": "O ministro da Secretaria Geral da Presidência da República, Guilherme Boulos, defendeu nesta quarta-feira (9) o pacote de ajuste fiscal apresentado pelo governo federal. Segundo ele, os pisos de…",
+   "link": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/medidas-atingem-andar-de-cima-diz-boulos-sobre-ajuste-fiscal",
+   "fonte": "Agência Brasil",
+   "fonteId": "agbr",
+   "escopo": "brasil",
+   "data": "2026-12-09T13:45:00.000Z",
+   "imagem": "https://cdn.jsdelivr.net/gh/sergiosdlima/assets-ebc@1.0.0/abr/assets/images/logo-agenciabrasil.svg",
+   "alta": true,
+   "tambem": [
+    "G1",
+    "Folha"
+   ],
+   "score": 5.833
+  },
+  {
+   "id": "bfadb32fca",
+   "titulo": "Janja defende que mulheres ocupem cadeiras no STF durante evento contra o feminicídio",
+   "resumo": "A primeira-dama Rosângela da Silva, a Janja, defendeu nesta quarta-feira (9) que mulheres ocupem cadeiras no Supremo Tribunal Federal (STF). A declaração foi feita durante uma cerimônia no Palácio do…",
+   "link": "https://g1.globo.com/politica/noticia/2026/12/09/janja-defende-que-mulheres-ocupem-vagas-no-stf.ghtml",
+   "fonte": "G1",
+   "fonteId": "g1pol",
+   "escopo": "brasil",
+   "data": "2026-12-09T12:34:41.000Z",
+   "imagem": "https://s2-g1.glbimg.com/Z7mUsdpp4FOTWWL01Oy9yiQT_Po=/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2025/t/2/Y2VwIGQNyBq9ZLRSpAOg/janja.png",
+   "alta": true,
+   "tambem": [
+    "Folha"
+   ],
+   "score": 4
+  },
+  {
+   "id": "c36b4a4937",
+   "titulo": "Senado aprova projeto que acaba com prazo para punir crimes de estupro e feminicídio",
+   "resumo": "A Comissão de Constituição e Justiça (CCJ) do Senado aprovou, nesta quarta-feira (9), um projeto de lei que torna os crimes de estupro, estupro de vulnerável e feminicídio imprescritíveis. Na…",
+   "link": "https://g1.globo.com/politica/noticia/2026/12/09/senado-aprova-projeto-que-acaba-com-prazo-para-punir-crimes-de-estupro-e-feminicidio.ghtml",
+   "fonte": "G1",
+   "fonteId": "g1pol",
+   "escopo": "brasil",
+   "data": "2026-12-09T15:19:47.000Z",
+   "imagem": "https://s2-g1.glbimg.com/bSTNpEXR0uFhDosK1mZGTdsai_U=/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/k/l/SKPAeITmyJKFXWpEyzxw/55698078629-ddba735bac-b.jpg",
+   "alta": true,
+   "tambem": [
+    "Poder360"
+   ],
+   "score": 3.997
+  },
+  {
+   "id": "7bfc9d6da7",
+   "titulo": "Governo do DF obtém R$ 3 mi da Caixa e R$ 1 mi de lei de incentivo à cultura para Réveillon e posse de Lula",
+   "resumo": "O Governo do Distrito Federal obteve R$ 3 milhões de patrocínio da Caixa Econômica Federal e R$ 1 milhão de uma lei de incentivo à cultura para bancar a estrutura que será usada nos shows do…",
+   "link": "https://redir.folha.com.br/redir/online/poder/rss091/*https://www1.folha.uol.com.br/colunas/painel/2026/12/governo-do-df-obtem-r-3-mi-da-caixa-e-r-1-mi-de-lei-de-incentivo-a-cultura-para-reveillon-e-posse-de-lula.shtml",
+   "fonte": "Folha",
+   "fonteId": "folhap",
+   "escopo": "brasil",
+   "data": "2026-12-09T18:30:00.000Z",
+   "imagem": "",
+   "alta": false,
+   "tambem": [],
+   "score": 2.184
+  },
+  {
+   "id": "df9ee5c070",
+   "titulo": "Prazo extra para renovar CNH vencida acaba hoje; veja se você pode renovar de graça",
+   "resumo": "Aplicativo da CNH do Brasil Divulgação / Serpro Em setembro, o Conselho Nacional de Trânsito (Contran) prorrogou a data de vencimento da Carteira Nacional de Habilitação (CNH) e da Autorização para…",
+   "link": "https://g1.globo.com/carros/noticia/2026/12/09/cnh-prazo.ghtml",
+   "fonte": "G1",
+   "fonteId": "g1eco",
+   "escopo": "brasil",
+   "data": "2026-12-09T18:57:36.000Z",
+   "imagem": "https://s2-g1.glbimg.com/7KXmXPcj7ROX-dPpbDakbLzoLaQ=/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/Y/d/GANMKpRdCzsxHCMwZvWQ/cnh-do-brasil.jpg",
+   "alta": false,
+   "tambem": [],
+   "score": 2.181
+  },
+  {
+   "id": "39906741bf",
+   "titulo": "Estudo da UnB detecta alta concentração de mercúrio em onças-pintadas",
+   "resumo": "Altas concentrações de mercúrio foram encontradas no sangue de onças-pintadas do Pantanal, Cerrado e Amazônia por pesquisadores da Universidade de Brasília (UnB). Os indivíduos estudados que vivem…",
+   "link": "https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-12/estudo-da-unb-detecta-alta-concentracao-de-merc%C3%BArio-em%20oncas-pintadas",
+   "fonte": "Agência Brasil",
+   "fonteId": "agbr",
+   "escopo": "brasil",
+   "data": "2026-12-09T18:01:00.000Z",
+   "imagem": "https://cdn.jsdelivr.net/gh/sergiosdlima/assets-ebc@1.0.0/abr/assets/images/logo-agenciabrasil.svg",
+   "alta": false,
+   "tambem": [],
+   "score": 2.173
+  },
+  {
+   "id": "96f5fb7a5e",
+   "titulo": "Mercado de carros cresceu no Brasil ‘destruindo valor da cadeia produtiva’, diz presidente da Anfavea",
+   "resumo": "Linha de montagem da fábrica da Volkswagen em Taubaté (SP) divulgação/Volkswagen A Associação Nacional dos Fabricantes de Veículos Automotores (Anfavea) e o Sindicato dos Metalúrgicos do ABC, de São…",
+   "link": "https://g1.globo.com/carros/noticia/2026/12/09/anfavea-analise.ghtml",
+   "fonte": "G1",
+   "fonteId": "g1eco",
+   "escopo": "brasil",
+   "data": "2026-12-09T18:57:20.000Z",
+   "imagem": "https://s2-g1.glbimg.com/tA48SHNw9Tk3UBjfI-3abcTdnME=/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2024/J/p/nZDuZXQFAWBfEJgQL42Q/taubate-pdd-1410.jpg",
+   "alta": false,
+   "tambem": [],
+   "score": 2.169
+  }
+ ],
+ "mundo": [
+  {
+   "id": "9b40f38b02",
+   "titulo": "Direita radical da Alemanha chega ao poder em um Estado pela 1ª vez desde a derrota dos nazistas na 2ª Guerra",
+   "resumo": "Os adversários da AfD estão se mobilizando para impedir que a sigla forme seu primeiro governo regional na Saxônia-Anhalt.",
+   "link": "https://www.bbc.com/portuguese/articles/cqy4j2nmvppwo?at_medium=RSS&at_campaign=rss",
+   "fonte": "BBC News Brasil",
+   "fonteId": "bbc",
+   "escopo": "mundo",
+   "data": "2026-12-08T14:57:07.000Z",
+   "imagem": "https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/9150/live/353a5380-f2ea-11f1-9540-23dedee026a3.jpg",
+   "alta": true,
+   "tambem": [
+    "DW Brasil",
+    "G1",
+    "Folha"
+   ],
+   "score": 7.315
+  },
+  {
+   "id": "1dfba44dd9",
+   "titulo": "Ulrich Siegmund escolhe homens com passado neonazista para governo estadual na Alemanha",
+   "resumo": "Premiê estadual da Saxônia-Anhalt, Ulrich Siegmund (apontando com o dedo), e os ministros escolhidos para seu governo em apresentação no Parlamento estadual, em Magdenburgo, em 8 de dezembro de 2026.…",
+   "link": "https://g1.globo.com/mundo/noticia/2026/12/09/ulrich-siegmund-escolhe-homens-com-passado-neonazista-para-governo-estadual-na-alemanha.ghtml",
+   "fonte": "G1",
+   "fonteId": "g1mu",
+   "escopo": "mundo",
+   "data": "2026-12-09T16:10:05.000Z",
+   "imagem": "https://s2-g1.glbimg.com/PyvPBZtVUPAhpXSVqAH_KvwFSaA=/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/6/u/iFoOonSOCdHjPBJwBJaQ/2026-12-08t154937z-1773119230-rc2r3padgfa3-rtrmadp-3-germany-politics-saxony-anhalt.jpg",
+   "alta": true,
+   "tambem": [
+    "DW Brasil"
+   ],
+   "score": 4.051
+  },
+  {
+   "id": "27adec9a92",
+   "titulo": "Parlamento de Israel votará na quinta se aprova coalizão anunciada por rival de Netanyahu",
+   "resumo": "O ex-chefe das Forças Armadas Gadi Eisenkot, líder do partido Yashar, faz sinal de positivo após a divulgação das pesquisas de boca de urna, na sede de seu partido, em Tel Aviv, Israel, na noite das…",
+   "link": "https://g1.globo.com/mundo/noticia/2026/12/09/parlamento-israel-votara-na-quinta-coalizao-rival-netanyahu.ghtml",
+   "fonte": "G1",
+   "fonteId": "g1mu",
+   "escopo": "mundo",
+   "data": "2026-12-09T09:42:56.000Z",
+   "imagem": "https://s2-g1.glbimg.com/fcyW4YBJ6ETQUJiv8yWHat-8Cio=/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/S/o/LYU8iwR2OJHNXsBXf14g/2026-12-06t191728z-1340275215-rc2zboatd7av-rtrmadp-3-israel-politics.jpg",
+   "alta": true,
+   "tambem": [
+    "DW Brasil"
+   ],
+   "score": 4.001
+  },
+  {
+   "id": "72a1fdbbac",
+   "titulo": "Ex-mulher de Daniel Alves publica foto do ex-jogador após absolvição na Espanha: 'Tudo passa'",
+   "resumo": "Foto publicada por Joana Sanz, ex-mulher de Daniel Alves, em suas redes sociais após absolvição do ex-jogador de futebol por estupro em 9 de dezembro de 2026. Reprodução/Joana Sanz no Instagram A…",
+   "link": "https://g1.globo.com/mundo/noticia/2026/12/09/joana-sanz-ex-mulher-daniel-alves-posta-apos-absolvicao-tudo-passa.ghtml",
+   "fonte": "G1",
+   "fonteId": "g1mu",
+   "escopo": "mundo",
+   "data": "2026-12-09T12:59:30.000Z",
+   "imagem": "https://s2-g1.glbimg.com/uQBNaq8Gz1NPQoHnj1hR_CsDdBQ=/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/t/i/ViwzCySBmShbMhpW9DWA/design-sem-nome-2026-12-09t100410.212.jpg",
+   "alta": true,
+   "tambem": [
+    "DW Brasil"
+   ],
+   "score": 3.937
+  },
+  {
+   "id": "acf8fd2670",
+   "titulo": "Vencedora do Nobel da Paz diz estar convencida de que líderes de Israel serão julgados por crimes em Gaza",
+   "resumo": "A jurista sul-africana Navi Pillay , vencedora do Prêmio Nobel da Paz de 2026, disse nesta quarta-feira (9) estar convencida de que dirigentes de Israel serão levados à Justiça internacional devido a…",
+   "link": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/vencedora-do-nobel-da-paz-diz-estar-convencida-de-que-lideres-de-israel-serao-julgados-por-crimes-em-gaza.shtml",
+   "fonte": "Folha",
+   "fonteId": "folham",
+   "escopo": "mundo",
+   "data": "2026-12-09T19:04:00.000Z",
+   "imagem": "",
+   "alta": false,
+   "tambem": [],
+   "score": 2.195
+  },
+  {
+   "id": "169c6ee8d5",
+   "titulo": "Supremo avalia legalidade da deportação para países terceiros feita por Trump",
+   "resumo": "A Suprema Corte dos Estados Unidos , que contém maioria conservadora, analisa se deve ou não proibir a política do governo de Donald Trump de deportar imigrantes em situação irregular para países…",
+   "link": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/supremo-avalia-legalidade-da-deportacao-para-paises-terceiros-feita-por-trump.shtml",
+   "fonte": "Folha",
+   "fonteId": "folham",
+   "escopo": "mundo",
+   "data": "2026-12-09T18:02:00.000Z",
+   "imagem": "",
+   "alta": false,
+   "tambem": [],
+   "score": 2.162
+  },
+  {
+   "id": "5b158bc7a6",
+   "titulo": "Partidos alemães trocam acusações sobre quem apoiou a ultradireita",
+   "resumo": "Novo governador do estado da Saxônia-Anhalt recebeu 5 votos a mais do que o número de cadeiras de seu partido em votação secreta. Legendas de esquerda cobram explicações da conservadora CDU, partido…",
+   "link": "https://www.dw.com/pt-br/partidos-alemães-trocam-acusações-sobre-quem-apoiou-a-ultradireita/a-80183509?maca=bra-rss-br-all-1030-rdf",
+   "fonte": "DW Brasil",
+   "fonteId": "dw",
+   "escopo": "mundo",
+   "data": "2026-12-09T17:23:00.000Z",
+   "imagem": "",
+   "alta": false,
+   "tambem": [],
+   "score": 2.141
+  },
+  {
+   "id": "e3aa9b492f",
+   "titulo": "Primeira-ministra do Japão enfrenta críticas por gastar R$ 66 mil com maquiagem e cabelos",
+   "resumo": "A primeira mulher a ocupar o cargo de primeira-ministra do Japão , Sanae Takaichi , virou alvo de críticas após a divulgação de despesas de 1,87 milhão de ienes (cerca de R$ 66,3 mil) com maquiagem e…",
+   "link": "https://redir.folha.com.br/redir/online/mundo/rss091/*https://www1.folha.uol.com.br/mundo/2026/12/primeira-ministra-do-japao-enfrenta-criticas-por-gastar-r-66-mil-com-maquiagem-e-cabelos.shtml",
+   "fonte": "Folha",
+   "fonteId": "folham",
+   "escopo": "mundo",
+   "data": "2026-12-09T17:30:00.000Z",
+   "imagem": "",
+   "alta": false,
+   "tambem": [],
+   "score": 2.139
+  }
+ ]
+}

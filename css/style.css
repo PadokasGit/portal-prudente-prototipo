@@ -29,7 +29,7 @@ button{font:inherit;cursor:pointer}
 .search button{border:0;background:var(--grad);color:#fff;border-radius:99px;width:38px;height:38px}
 nav.cats{background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
 nav.cats .wrap{display:flex;align-items:center;padding-top:9px;padding-bottom:9px}
-nav.cats .mn{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+nav.cats .mn{display:flex;gap:3px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
 /* logo compacta (uma linha): só aparece depois que o cabeçalho grande sai da tela */
 nav.cats .minilogo{flex:none;display:block;line-height:0;padding:0;border-radius:0;background:none;max-width:0;opacity:0;overflow:hidden;margin-right:0;pointer-events:none}
 nav.cats .minilogo img{height:28px;width:auto;display:block}
@@ -39,7 +39,7 @@ body.rolou nav.cats .mn a{padding:8px 10px;font-size:.82rem;gap:6px}
 nav.cats .minilogo:hover{background:none}
 body.rolou nav.cats .minilogo{max-width:230px;opacity:1;margin-right:16px;pointer-events:auto;transition:max-width .3s ease,opacity .25s ease,margin .3s ease}  /* animação só na descida; ao subir some na hora */
 @media(max-width:640px){nav.cats .minilogo img{height:22px}body.rolou nav.cats .minilogo{max-width:170px;margin-right:10px}}
-nav.cats a{padding:8px 15px;font-weight:600;font-size:.86rem;white-space:nowrap;border-radius:99px;color:#1f3a30;display:flex;align-items:center;gap:7px;transition:.15s}
+nav.cats a{padding:8px 9px;font-weight:600;font-size:.86rem;white-space:nowrap;border-radius:99px;color:#1f3a30;display:flex;align-items:center;gap:7px;transition:.15s}
 nav.cats a i{width:8px;height:8px;border-radius:50%;background:var(--c,var(--brand))}
 nav.cats a:hover{background:color-mix(in srgb,var(--c,var(--brand)) 12%,#fff)}
 nav.cats a.on{background:var(--c,var(--ink));color:#fff}
@@ -454,3 +454,55 @@ body.uv-on{overflow:hidden}
 .uad-cta i{font-style:normal;font-size:1.2rem;line-height:1}
 .uad:hover .uad-cta{transform:scale(1.03)}
 @media(max-width:700px){.uad{padding:12px}.uad-av{width:34px;height:34px;font-size:1.05rem}.uad-body h3{font-size:1.12rem}.uad-body p{font-size:.78rem}.uad-cta{height:40px;font-size:.82rem}}
+
+/* ---------- Brasil e Mundo (notícias de outros veículos) ---------- */
+.ext{margin:34px 0 8px;background:#fff;border-radius:26px;padding:26px 28px 20px;box-shadow:var(--sh);border-top:5px solid #0f2747}
+.xt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px}
+.xt-head h2{font-family:var(--serif);font-size:1.7rem;font-weight:800;letter-spacing:-.02em;line-height:1.1;display:flex;align-items:center;gap:10px}
+.xt-globo{font-size:1.5rem}
+.xt-head p{color:var(--muted);font-size:.9rem;margin-top:6px}
+.xt-todas{flex:none;font-weight:700;font-size:.85rem;color:#0f2747;background:var(--bg);border-radius:99px;padding:9px 16px;white-space:nowrap}
+.xt-todas:hover{background:#0f2747;color:#fff}
+.xt-cols{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.xt-col h3{font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.xt-col h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.xt-col h3 span{padding:5px 12px;border-radius:99px;color:#fff}
+.xt-col.br h3 span{background:#08603F}
+.xt-col.mu h3 span{background:#1d4ed8}
+.xt-it{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.xt-it:last-child{border-bottom:0}
+.xt-ph{width:84px;height:84px;border-radius:14px;background:var(--bg);overflow:hidden;display:block;position:relative}
+.xt-th{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.xt-it:hover .xt-th{transform:scale(1.06)}
+.xt-tx{min-width:0}
+.xt-tx h4{font-family:var(--serif);font-size:1rem;line-height:1.25;font-weight:700;margin-top:5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.xt-it:hover h4{color:var(--brand)}
+.xt-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 9px;font-size:.72rem;color:var(--muted);font-weight:600}
+.xt-fonte{color:#0f2747;background:var(--bg);border-radius:99px;padding:3px 9px;font-weight:800;letter-spacing:.02em}
+.xt-alta{color:#b4400a;background:#fff1e6;border-radius:99px;padding:3px 9px;font-weight:800}
+.xt-rodape{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:.74rem;color:var(--muted)}
+.xt-aviso{margin:26px 0 8px;font-size:.78rem;color:var(--muted);text-align:center;max-width:760px;margin-inline:auto;line-height:1.5}
+.xt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:10px}
+.xt-card{display:flex;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden;box-shadow:var(--sh);transition:transform .2s,box-shadow .2s}
+.xt-card:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.xt-img{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#0f2747,#1f4e8c);display:block;overflow:hidden}
+.xt-cimg{width:100%;height:100%;object-fit:cover;display:block}
+.xt-sem{position:absolute;inset:0;display:grid;place-items:center;font-size:2.4rem;font-style:normal;opacity:.5}
+.xt-esc{position:absolute;left:12px;top:12px;font-style:normal;font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;border-radius:99px;padding:4px 10px}
+.xt-esc.brasil{background:#08603F}
+.xt-esc.mundo{background:#1d4ed8}
+.xt-body{display:flex;flex-direction:column;gap:8px;padding:16px 18px 18px;flex:1}
+.xt-card h3{font-family:var(--serif);font-size:1.12rem;line-height:1.22;font-weight:800;letter-spacing:-.01em}
+.xt-card:hover h3{color:var(--brand)}
+.xt-card p{font-size:.88rem;line-height:1.45;color:#2b3a33;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.xt-tb{font-size:.72rem;color:var(--muted)}
+.xt-ler{margin-top:auto;padding-top:6px;font-size:.8rem;font-weight:800;color:#0f2747}
+@media(max-width:1000px){.xt-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.ext{padding:20px 16px 16px;border-radius:20px}.xt-cols{grid-template-columns:1fr;gap:26px}.xt-head{flex-direction:column}.xt-head h2{font-size:1.4rem}.xt-grid{grid-template-columns:1fr}.xt-it{grid-template-columns:72px 1fr}.xt-ph{width:72px;height:72px}}
+@media print{.ext{display:none}}
+
+.xt-ini{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:1.9rem;font-weight:800;color:#fff;background:linear-gradient(135deg,#0f2747,#1f4e8c)}
+.xt-ph:empty::after{content:"🌐";position:absolute;inset:0;display:grid;place-items:center;font-size:1.6rem;opacity:.55}
+
+/* barra compacta (depois de rolar): sem as bolinhas coloridas, para o menu caber junto com a logo */
+body.rolou nav.cats .mn a i{display:none}

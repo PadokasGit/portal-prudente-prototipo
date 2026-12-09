@@ -2,7 +2,7 @@ const $ = s => document.querySelector(s);
 const app = $('#app');
 $('#hoje').textContent = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 $('#ano').textContent = new Date().getFullYear();
-$('#menu .mn').innerHTML = `<a href="#/" data-c="">Início</a><a href="#/ultimas" data-c="ultimas" class="mu"><i></i>Últimas de Prudente</a>` + CATS.map(c => `<a href="#/categoria/${c.slug}" data-c="${c.slug}" style="--c:${c.cor}"><i></i>${c.nome}</a>`).join('');
+$('#menu .mn').innerHTML = `<a href="#/" data-c="">Início</a><a href="#/ultimas" data-c="ultimas" class="mu"><i></i>Últimas de Prudente</a><a href="#/mundo" data-c="mundo" style="--c:#0f2747"><i></i>Brasil e Mundo</a>` + CATS.map(c => `<a href="#/categoria/${c.slug}" data-c="${c.slug}" style="--c:${c.cor}"><i></i>${c.nome}</a>`).join('');
 $('#fcats').innerHTML = CATS.map(c => `<a href="#/categoria/${c.slug}">${c.nome}</a>`).join('');
 $('#busca').onsubmit = e => { e.preventDefault(); const q = $('#q').value.trim(); if (q) location.hash = '#/busca/' + encodeURIComponent(q); };
 
@@ -86,6 +86,7 @@ function home() {
   </section>
   <section class="destaques">${destaques.map(card).join('')}</section>
   ${ultimasHome()}
+  <section class="ext" id="ext-home" hidden></section>
   ${slot('e34')}
   <div class="two">
     <div>
@@ -104,6 +105,7 @@ function home() {
   </section>
   ${slot('e511')}`;
   bindEnquete();
+  Externas.montaHome();
 }
 
 
@@ -283,7 +285,7 @@ function naoEncontrada() { app.innerHTML = `<div class="empty"><h2>Página não 
 function rota() {
   const [, a, b] = location.hash.split('/');
   document.title = 'Portal Grande Prudente';
-  document.querySelectorAll('#menu a').forEach(x => x.classList.toggle('on', (a === 'categoria' && x.dataset.c === b) || (a === 'ultimas' && x.dataset.c === 'ultimas')));
+  document.querySelectorAll('#menu a').forEach(x => x.classList.toggle('on', (a === 'categoria' && x.dataset.c === b) || (a === 'ultimas' && x.dataset.c === 'ultimas') || (a === 'mundo' && x.dataset.c === 'mundo')));
   $('#topad').hidden = a === 'ultimas';   // na página de vídeos o conteúdo vem primeiro, sem banner no topo
   if (a !== 'ultimas') { app.dataset.pg = ''; uvFechar(); }
   if (!(a === 'ultimas' && app.dataset.pg === 'ultimas')) window.scrollTo(0, 0);
@@ -291,6 +293,7 @@ function rota() {
   else if (a === 'noticia') noticia(b);
   else if (a === 'busca') busca(decodeURIComponent(b || ''));
   else if (a === 'ultimas') ultimasPagina(b);
+  else if (a === 'mundo') Externas.pagina(app);
   else if (a === 'tv') location.replace('#/ultimas');
   else if (a === 'pagina') pagina(b);
   else home();
