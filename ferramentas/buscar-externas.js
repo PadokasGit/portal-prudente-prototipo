@@ -69,7 +69,7 @@ function corpoLimpo(raw) {
        .replace(/<(\/?)(p|h3|strong|em|b|i|ul|ol|li|blockquote|br)(\s[^>]*)?>/gi, (m, f, t) => '<' + f + t.toLowerCase() + '>')
        .replace(/<\/?(?!p>|h3>|strong>|em>|b>|i>|ul>|ol>|li>|blockquote>|br>)[a-z][^>]*>/gi, '')
        .replace(/(<p>\s*)?<h3>[^<]*relacionad[^<]*<\/h3>\s*<ul>[\s\S]*?<\/ul>/gi, '')   // "Notícias relacionadas" da própria fonte
-       .replace(/<p>\s*>>[\s\S]*?<\/p>/gi, '')   // chamadas de divulgação da própria fonte (">> Siga o canal...")
+       .replace(/(<br>\s*)*(&gt;|>){2}\s*Siga o canal[^<]*/gi, '')   // chamada de divulgação da própria fonte (">> Siga o canal...")
        .replace(/<p>\s*(<strong>\s*<\/strong>|&nbsp;|\s)*<\/p>/gi, '')
        .replace(/\s+/g, ' ').replace(/(<p>\s*)+<p>/gi, '<p>').trim();
   const texto = h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
