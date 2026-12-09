@@ -72,6 +72,8 @@ function corpoLimpo(raw) {
        .replace(/(<br>\s*)*(&gt;|>){2}\s*Siga o canal[^<]*/gi, '')   // chamada de divulgação da própria fonte (">> Siga o canal...")
        .replace(/<p>\s*(<strong>\s*<\/strong>|&nbsp;|\s)*<\/p>/gi, '')
        .replace(/\s+/g, ' ').replace(/(<p>\s*)+<p>/gi, '<p>').trim();
+  // trava final: qualquer "<" que não abra/feche uma das tags permitidas vira texto (nada de HTML inesperado passa)
+  h = h.replace(/<(?!\/?(?:p|h3|strong|em|b|i|ul|ol|li|blockquote|br)>)/gi, '&lt;');
   const texto = h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
   return texto.length >= 200 ? h : '';
 }

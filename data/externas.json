@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-09T19:35:10.714Z",
+ "atualizado": "2026-12-09T19:36:05.662Z",
  "fontes": [
   {
    "id": "agbr",
@@ -227,7 +227,7 @@
    "tambem": [
     "DW Brasil"
    ],
-   "score": 4.045
+   "score": 4.044
   },
   {
    "id": "27adec9a92",
@@ -261,7 +261,7 @@
    "tambem": [
     "DW Brasil"
    ],
-   "score": 3.931
+   "score": 3.93
   },
   {
    "id": "acf8fd2670",
@@ -291,7 +291,7 @@
    "corpo": "",
    "alta": false,
    "tambem": [],
-   "score": 2.156
+   "score": 2.155
   },
   {
    "id": "5b158bc7a6",
@@ -321,7 +321,7 @@
    "corpo": "",
    "alta": false,
    "tambem": [],
-   "score": 2.133
+   "score": 2.132
   }
  ]
 }
