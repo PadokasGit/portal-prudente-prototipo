@@ -84,14 +84,13 @@ const Externas = {
     app.innerHTML = `<div class="two"><article class="art" style="--c:${cor}">
       <a href="#/mundo" class="tag">Brasil e Mundo · ${escopo}</a>
       <h1>${esc(x.titulo)}</h1>
-      <div class="xt-cred"><span class="xt-cred-ic">📰</span>
-        <div><b>Fonte: ${esc(x.fonte)}</b><small>Publicado originalmente em ${dataTxt}. ${completo ? 'Reproduzido com crédito à fonte.' : 'Exibida em forma de chamada.'}</small></div>
-        <a class="xt-cred-btn" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer nofollow">Ver no original ↗</a></div>
-      <div class="byline"><span>Por <strong>${esc(x.fonte)}</strong></span><span>${dataTxt}</span>${x.alta ? '<span class="xt-alta">🔥 Em alta</span>' : ''}${tb}</div>
+      <div class="byline"><span>${dataTxt}</span>${x.alta ? '<span class="xt-alta">🔥 Em alta</span>' : ''}${tb}</div>
       ${foto}
       ${slot('e02')}
       ${corpo}
-      <p class="xt-credfim">Fonte: <b>${esc(x.fonte)}</b> · <a href="${esc(x.link)}" target="_blank" rel="noopener noreferrer nofollow">matéria original</a>. Os direitos pertencem ao veículo citado.</p>
+      <div class="xt-cred xt-cred-fim"><span class="xt-cred-ic">📰</span>
+        <div><b>Fonte: ${esc(x.fonte)}</b><small>Publicado originalmente em ${dataTxt}. ${completo ? 'Reproduzido com crédito à fonte.' : 'Exibida em forma de chamada.'} Os direitos pertencem ao veículo citado.</small></div>
+        <a class="xt-cred-btn" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer nofollow">Ver no original ↗</a></div>
       ${assineBox('materia')}
       <div class="share"><a target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(x.titulo)}%20${url}">WhatsApp</a><a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${url}">Facebook</a></div>
       <p style="margin-top:22px"><a href="#/mundo" style="color:var(--brand);font-weight:700">← Mais notícias do Brasil e do mundo</a></p>

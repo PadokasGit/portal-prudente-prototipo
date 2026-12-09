@@ -524,3 +524,4 @@ body.rolou nav.cats .mn a i{display:none}
 .xt-credfim{margin:26px 0 6px;padding-top:14px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
 .xt-credfim a{color:var(--brand);font-weight:700}
 @media(max-width:700px){.xt-cred{flex-wrap:wrap}.xt-cred-btn{width:100%;text-align:center}}
+.xt-cred-fim{margin:26px 0 8px}
