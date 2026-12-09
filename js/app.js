@@ -121,13 +121,18 @@ const ultCard = u => {
 
 /* cadastro grátis: alerta de última hora e jornal em PDF todo dia */
 const assineBox = origem => `<section class="assine" data-origem="${origem}">
-  <div class="as-t"><span class="as-k">⚡ Em primeira mão</span><h3>Receba as notícias antes de todo mundo</h3><p>Aviso de última hora e o jornal do dia em PDF. Grátis, no seu WhatsApp ou e-mail.</p></div>
+  <div class="as-t"><span class="as-k">100% grátis</span><h3>Receba as notícias de Presidente Prudente no seu celular</h3><p>Informe seu WhatsApp ou e-mail, escolha o que quer receber e pronto. Você sai quando quiser.</p></div>
   <form class="as-f" novalidate>
-    <input name="nome" type="text" placeholder="Seu nome (opcional)" autocomplete="name" aria-label="Seu nome">
-    <input name="contato" type="text" inputmode="email" placeholder="WhatsApp com DDD ou e-mail" autocomplete="off" aria-label="WhatsApp com DDD ou e-mail">
-    <div class="as-o"><label><input type="checkbox" name="alertas" checked><span>⚡ Alertas de última hora</span></label><label><input type="checkbox" name="jornal" checked><span>📰 Jornal em PDF todo dia</span></label></div>
-    <label class="as-c"><input type="checkbox" name="ok"><span>Concordo em receber essas mensagens e com a <a href="#/pagina/privacidade">Política de Privacidade</a>. Posso sair quando quiser.</span></label>
-    <button class="btn">Quero receber</button><p class="as-m" aria-live="polite"></p></form></section>`;
+    <input name="nome" type="hidden" value="">
+    <label class="as-l" for="as-contato-${origem}">Seu WhatsApp (com DDD) ou e-mail</label>
+    <input id="as-contato-${origem}" name="contato" type="text" inputmode="email" placeholder="Ex.: 18 99999-9999" autocomplete="off">
+    <div class="as-o">
+      <label><input type="checkbox" name="alertas" checked><span><b>⚡ Avisos de última hora</b><small>Só quando acontecer algo importante</small></span></label>
+      <label><input type="checkbox" name="jornal" checked><span><b>📰 Jornal do dia em PDF</b><small>Para ler e compartilhar</small></span></label>
+    </div>
+    <button class="btn">Quero receber</button>
+    <label class="as-c"><input type="checkbox" name="ok"><span>Concordo em receber essas mensagens e com a <a href="#/pagina/privacidade">Política de Privacidade</a>.</span></label>
+    <p class="as-m" aria-live="polite"></p></form></section>`;
 document.addEventListener('submit', e => {
   const f = e.target.closest('.as-f'); if (!f) return; e.preventDefault();
   const q = n => f.elements[n], msg = t => { f.querySelector('.as-m').textContent = t; f.querySelector('.as-m').className = 'as-m ruim'; };

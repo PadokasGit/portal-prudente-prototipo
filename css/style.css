@@ -528,3 +528,20 @@ body.rolou nav.cats .mn a i{display:none}
 .xt-resumo-tag{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#0f2747;background:#e6edfb;border-radius:99px;padding:4px 11px;margin-bottom:10px!important}
 .xt-fonte-fim{margin:18px 0 8px;padding-top:12px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
 .xt-fonte-fim b{color:#0f2747}
+
+/* ---------- quadro de cadastro: mais claro e simples ---------- */
+.assine{grid-template-columns:1fr 1fr;gap:34px;padding:34px 38px}
+.as-t h3{font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.18;margin:12px 0 10px}
+.as-t p{font-size:1rem;opacity:.95}
+.as-k{background:var(--yel);color:var(--ink)}
+.as-f{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:18px 18px 14px;gap:12px}
+.as-l{font-weight:700;font-size:.88rem}
+.as-f input[type=text]{padding:14px 16px;font-size:1rem}
+.as-o{display:grid;gap:8px}
+.as-o label{border-radius:14px;padding:11px 14px;align-items:center;gap:12px;background:rgba(255,255,255,.16)}
+.as-o label span{display:grid;gap:1px;line-height:1.25}
+.as-o label b{font-size:.92rem}
+.as-o label small{font-size:.76rem;opacity:.85;font-weight:500}
+.as-f .btn{padding:15px;font-size:1.02rem}
+.as-c{font-size:.73rem;opacity:.9}
+@media(max-width:800px){.assine{grid-template-columns:1fr;padding:24px 18px;gap:20px}}
