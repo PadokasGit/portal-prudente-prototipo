@@ -285,7 +285,7 @@ function naoEncontrada() { app.innerHTML = `<div class="empty"><h2>Página não 
 function rota() {
   const [, a, b] = location.hash.split('/');
   document.title = 'Portal Grande Prudente';
-  document.querySelectorAll('#menu a').forEach(x => x.classList.toggle('on', (a === 'categoria' && x.dataset.c === b) || (a === 'ultimas' && x.dataset.c === 'ultimas') || (a === 'mundo' && x.dataset.c === 'mundo')));
+  document.querySelectorAll('#menu a').forEach(x => x.classList.toggle('on', (a === 'categoria' && x.dataset.c === b) || (a === 'ultimas' && x.dataset.c === 'ultimas') || ((a === 'mundo' || a === 'externa') && x.dataset.c === 'mundo')));
   $('#topad').hidden = a === 'ultimas';   // na página de vídeos o conteúdo vem primeiro, sem banner no topo
   if (a !== 'ultimas') { app.dataset.pg = ''; uvFechar(); }
   if (!(a === 'ultimas' && app.dataset.pg === 'ultimas')) window.scrollTo(0, 0);
@@ -294,6 +294,7 @@ function rota() {
   else if (a === 'busca') busca(decodeURIComponent(b || ''));
   else if (a === 'ultimas') ultimasPagina(b);
   else if (a === 'mundo') Externas.pagina(app);
+  else if (a === 'externa') Externas.artigo(app, b);
   else if (a === 'tv') location.replace('#/ultimas');
   else if (a === 'pagina') pagina(b);
   else home();

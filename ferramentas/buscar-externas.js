@@ -1,13 +1,15 @@
 /* Busca as notícias do Brasil e do mundo em feeds RSS públicos e grava data/externas.json.
    Uso:  node ferramentas/buscar-externas.js
-   Mostra só TÍTULO, RESUMO CURTO, IMAGEM e LINK para a matéria original (como um agregador). Nunca copia o texto inteiro.
+   Mostra TÍTULO, RESUMO CURTO, IMAGEM e LINK para a matéria original (como um agregador).
+   O texto COMPLETO só é guardado para fontes marcadas com textoCompleto: true (hoje, só a Agência Brasil, cujo conteúdo o
+   gov.br informa poder ser republicado desde que citada a fonte). Todas as outras (G1, Folha, BBC, DW...) têm direitos reservados.
    "Em alta" = a mesma notícia aparece em 2 ou mais fontes. Sem dependências: só Node 18+. */
 const fs = require('fs');
 const path = require('path');
 
 const FONTES = [
   // escopo 'brasil'
-  { id: 'agbr',   nome: 'Agência Brasil', escopo: 'brasil', url: 'https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml', prioridade: 1 },
+  { id: 'agbr',   nome: 'Agência Brasil', escopo: 'brasil', url: 'https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml', prioridade: 1, textoCompleto: true },
   { id: 'g1pol',  nome: 'G1',             escopo: 'brasil', url: 'https://g1.globo.com/rss/g1/politica/', prioridade: 2 },
   { id: 'g1eco',  nome: 'G1',             escopo: 'brasil', url: 'https://g1.globo.com/rss/g1/economia/', prioridade: 3 },
   { id: 'folhap', nome: 'Folha',          escopo: 'brasil', url: 'https://feeds.folha.uol.com.br/poder/rss091.xml', prioridade: 4 },
@@ -18,7 +20,7 @@ const FONTES = [
   { id: 'g1mu',   nome: 'G1',              escopo: 'mundo', url: 'https://g1.globo.com/rss/g1/mundo/', prioridade: 3 },
   { id: 'folham', nome: 'Folha',           escopo: 'mundo', url: 'https://feeds.folha.uol.com.br/mundo/rss091.xml', prioridade: 4 },
   { id: 'onu',    nome: 'ONU News',        escopo: 'mundo', url: 'https://news.un.org/feed/subscribe/pt/news/all/rss.xml', prioridade: 5 },
-  { id: 'agint',  nome: 'Agência Brasil',  escopo: 'mundo', url: 'https://agenciabrasil.ebc.com.br/rss/internacional/feed.xml', prioridade: 6 },
+  { id: 'agint',  nome: 'Agência Brasil',  escopo: 'mundo', url: 'https://agenciabrasil.ebc.com.br/rss/internacional/feed.xml', prioridade: 6, textoCompleto: true },
 ];
 /* BBC Brasil e DW misturam notícias do Brasil com as do mundo: o que for claramente do Brasil sai da seção Mundo */
 const TERMOS_BR = /\b(lula|bolsonaro|stf|planalto|congresso nacional|bras[ií]lia|haddad|petrobras|boulos|ajuste fiscal|imposto de renda|ibge|anvisa|bndes|pf prende|governo federal|presidente do brasil|no brasil|do brasil|brasileir[oa]s?)\b/i;
@@ -43,11 +45,34 @@ const tag = (bloco, nome) => { const m = bloco.match(new RegExp('<' + nome + '(?
 const attr = (bloco, nome, a) => { const m = bloco.match(new RegExp('<' + nome + '\\s[^>]*?' + a + '="([^"]+)"', 'i')); return m ? decode(m[1]) : ''; };
 const urlOk = u => /^https?:\/\//i.test(u || '');
 
+/* a Agência Brasil informa a foto principal numa tag própria: <imagem-destaque> */
+function destaqueDe(item) {
+  const u = decode(((item.match(/<imagem-destaque>([\s\S]*?)<\/imagem-destaque>/i) || [])[1] || '').trim());
+  return urlOk(u) ? u : '';
+}
 function imagemDe(item) {
   let u = attr(item, 'media:content', 'url') || attr(item, 'media:thumbnail', 'url') || '';
   if (!u) { const m = item.match(/<enclosure\s[^>]*?url="([^"]+)"[^>]*?type="image/i) || item.match(/<enclosure\s[^>]*?type="image[^"]*"[^>]*?url="([^"]+)"/i); if (m) u = decode(m[1]); }
   if (!u) { const m = decode(item).match(/<img[^>]+src=["']([^"']+)["']/i); if (m) u = m[1]; }
   return urlOk(u) ? u : '';
+}
+
+/* texto completo (só para fontes com textoCompleto): fica apenas parágrafo, intertítulo, citação, lista e ênfase.
+   Imagens, links, scripts e atributos são removidos. */
+function corpoLimpo(raw) {
+  let h = decode(String(raw || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1'));
+  if (!/<p[\s>]/i.test(h)) h = decode(h);                       // há feeds com HTML escapado duas vezes
+  h = h.replace(/<(script|style|iframe|object|embed|noscript)[\s\S]*?<\/\1>/gi, ' ')
+       .replace(/<img[^>]*>/gi, ' ')
+       .replace(/<\/?a(\s[^>]*)?>/gi, '')
+       .replace(/<h[1-6][^>]*>/gi, '<h3>').replace(/<\/h[1-6]>/gi, '</h3>')
+       .replace(/<(\/?)(p|h3|strong|em|b|i|ul|ol|li|blockquote|br)(\s[^>]*)?>/gi, (m, f, t) => '<' + f + t.toLowerCase() + '>')
+       .replace(/<\/?(?!p>|h3>|strong>|em>|b>|i>|ul>|ol>|li>|blockquote>|br>)[a-z][^>]*>/gi, '')
+       .replace(/(<p>\s*)?<h3>[^<]*relacionad[^<]*<\/h3>\s*<ul>[\s\S]*?<\/ul>/gi, '')   // "Notícias relacionadas" da própria fonte
+       .replace(/<p>\s*(<strong>\s*<\/strong>|&nbsp;|\s)*<\/p>/gi, '')
+       .replace(/\s+/g, ' ').replace(/(<p>\s*)+<p>/gi, '<p>').trim();
+  const texto = h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  return texto.length >= 200 ? h : '';
 }
 
 function parse(xml, fonte) {
@@ -58,7 +83,8 @@ function parse(xml, fonte) {
     const resumoBruto = semTags(tag(it, 'description') || tag(it, 'content:encoded'));
     const d = tag(it, 'pubDate') || tag(it, 'dc:date') || tag(it, 'published');
     const dt = new Date(semTags(d));
-    return { titulo, link, resumo: resumoBruto, data: isNaN(dt) ? null : dt, imagem: imagemDe(it), pos: i, total: itens.length, fonte };
+    const corpo = fonte.textoCompleto ? corpoLimpo(tag(it, 'content:encoded') || tag(it, 'description')) : '';
+    return { titulo, link, resumo: resumoBruto, corpo, data: isNaN(dt) ? null : dt, imagem: destaqueDe(it) || imagemDe(it), pos: i, total: itens.length, fonte };
   }).filter(x => x.titulo && urlOk(x.link));
 }
 
@@ -110,7 +136,7 @@ async function baixa(f) {
     const grupos = {}; todos.forEach((x, i) => (grupos[raiz(i)] ||= []).push(x));
     const cartoes = Object.values(grupos).map(g => {
       // representante: o que tem imagem e vem da fonte de maior prioridade
-      const rep = [...g].sort((a, b) => (!!b.imagem - !!a.imagem) || (a.fonte.prioridade - b.fonte.prioridade) || (b.data - a.data))[0];
+      const rep = [...g].sort((a, b) => (!!b.imagem - !!a.imagem) || (!!b.corpo - !!a.corpo) || (a.fonte.prioridade - b.fonte.prioridade) || (b.data - a.data))[0];
       const fontes = [...new Map(g.map(x => [x.fonte.nome, x.fonte.nome])).values()];
       const idadeH = (agora - rep.data) / 36e5;
       const posicao = Math.max(...g.map(x => 1 - x.pos / Math.max(1, x.total)));   // 1 = no topo do feed
@@ -119,7 +145,7 @@ async function baixa(f) {
         id: require('crypto').createHash('md5').update(rep.link).digest('hex').slice(0, 10),
         titulo: corta(rep.titulo, 170), resumo: corta(rep.resumo.replace(/^.{0,3}\s*—\s*/, ''), 200),
         link: rep.link, fonte: rep.fonte.nome, fonteId: rep.fonte.id, escopo,
-        data: rep.data.toISOString(), imagem: rep.imagem,
+        data: rep.data.toISOString(), imagem: rep.imagem, corpo: rep.corpo || '',
         alta: fontes.length >= 2, tambem: fontes.filter(n => n !== rep.fonte.nome), score: +score.toFixed(3),
       };
     }).sort((a, b) => b.score - a.score);
