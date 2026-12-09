@@ -241,9 +241,13 @@ function busca(q) {
 }
 
 /* "meio da reportagem": até 2 banners largos (728x90) dentro do texto (depois do 2º e do 4º parágrafo) */
+/* UM único anúncio no meio do texto (no meio dos parágrafos; textos com menos de 4 parágrafos ficam sem) */
 function corpoComAnuncios(html) {
+  const total = (html.match(/<\/p>/g) || []).length;
+  if (total < 4) return html;
+  const meio = Math.ceil(total / 2);
   let n = 0;
-  return html.replace(/<\/p>/g, m => { n++; return (n === 2 || n === 4) ? m + '<div class="corpo-ad">' + slot(n === 2 ? 'q23' : 'meio') + '</div>' : m; });
+  return html.replace(/<\/p>/g, m => (++n === meio) ? m + '<div class="corpo-ad">' + slot('meio') + '</div>' : m);
 }
 
 function noticia(id) {
@@ -262,14 +266,14 @@ function noticia(id) {
     ${m.subtitulo ? `<p class="sub">${esc(m.subtitulo)}</p>` : ''}
     <div class="byline"><span>Por <strong>${esc(m.autor || 'Redação')}</strong></span><span>${fmtData(m.data)} às ${fmtHora(m.data)}</span><span>${tempoLeitura(m)} min de leitura</span></div>
     <figure>${media(m, '')}</figure>
-    ${slot('e02')}
     ${m.video ? `<div class="mvid">${Video.html(m.video)}</div>` : ''}
     <div class="body">${corpoComAnuncios(limpaHtml(m.corpo))}</div>
+    <div class="corpo-ad fim">${slot('e02')}</div>
     ${assineBox('materia')}
     ${m.fotos && m.fotos.length ? `<div class="mgal"><h3>Galeria de fotos (${m.fotos.length})</h3>${m.fotos.map((f, i) => `<button data-g="${i}" aria-label="Abrir foto ${i + 1}"><div data-m="${esc(f)}"></div></button>`).join('')}</div>` : ''}
     <div class="share"><a target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(m.titulo)}%20${url}">WhatsApp</a><a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${url}">Facebook</a><a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=${url}&text=${encodeURIComponent(m.titulo)}">X</a><button onclick="navigator.clipboard.writeText(decodeURIComponent('${url}'));this.textContent='Link copiado ✓'">Copiar link</button></div>
     ${rel.length ? `<h2 class="sec" style="margin-top:40px;--c:${c.cor}">Leia também</h2><div class="grid g3">${rel.map(card).join('')}</div>` : ''}
-  </article><aside><div class="sticky">${slot('q01')}${maisLidas(all)}${slot('q04')}</div></aside></div>
+  </article><aside><div class="sticky">${slot('q01')}${maisLidas(all)}</div></aside></div>
   <div class="stickyad"><button aria-label="Fechar publicidade">×</button>${slot('e01')}</div>`;
   document.querySelectorAll('.mgal [data-g]').forEach(b => b.onclick = () => uvAbrir([{ titulo: m.titulo, data: m.data, fotos: m.fotos }], 0, { foto: +b.dataset.g }));
 }

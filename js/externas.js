@@ -84,15 +84,13 @@ const Externas = {
       <h1>${esc(x.titulo)}</h1>
       <div class="byline"><span>${dataTxt}</span>${x.alta ? '<span class="xt-alta">🔥 Em alta</span>' : ''}${tb}</div>
       ${foto}
-      ${slot('e02')}
       ${corpo}
-      <div class="xt-cred xt-cred-fim"><span class="xt-cred-ic">📰</span>
-        <div><b>Fonte: ${esc(x.fonte)}</b><small>Publicado originalmente em ${dataTxt}. ${completo ? 'Reproduzido com crédito à fonte.' : 'Resumo da notícia.'} Os direitos pertencem ao veículo citado.</small></div>
-        <a class="xt-cred-btn" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer nofollow">Ver no original ↗</a></div>
+      <div class="corpo-ad fim">${slot('e02')}</div>
+      <p class="xt-fonte-fim">Fonte: <b>${esc(x.fonte)}</b></p>
       ${assineBox('materia')}
       <div class="share"><a target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(x.titulo)}%20${url}">WhatsApp</a><a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${url}">Facebook</a></div>
       <p style="margin-top:22px"><a href="#/mundo" style="color:var(--brand);font-weight:700">← Mais notícias do Brasil e do mundo</a></p>
-    </article><aside><div class="sticky">${slot('q01')}${maisLidas(Store.publicadas())}${slot('q04')}</div></aside></div>
+    </article><aside><div class="sticky">${slot('q01')}${maisLidas(Store.publicadas())}</div></aside></div>
     <div class="stickyad"><button aria-label="Fechar publicidade">×</button>${slot('e01')}</div>`;
   },
 
