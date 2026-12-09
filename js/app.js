@@ -152,18 +152,21 @@ function ultDesenha() {
   const l = ultEstado.tipo === 'todos' ? todas : todas.filter(u => Ultimas.tipo(u) === ultEstado.tipo);
   const n = t => t === 'todos' ? todas.length : todas.filter(u => Ultimas.tipo(u) === t).length;
   const vis = l.slice(0, ultEstado.qtd);
-  // 3 banners na página (media kit): no topo, depois da 1ª fileira de 4 cards e no fim
-  const partes = vis.length ? [vis.slice(0, 4)] : []; for (let i = 4; i < vis.length; i += 8) partes.push(vis.slice(i, i + 8));
+  // publicidade no padrão das plataformas: nada de banner antes do conteúdo; cards patrocinados DENTRO do feed
+  // (depois do 4º card e a cada 8 seguintes) e um banner só no fim da página
+  const celulas = []; let nAd = 0;
+  vis.forEach((u, i) => { if (i === 4 || (i > 4 && (i - 4) % 8 === 0)) celulas.push(anuncioNativo(nAd++)); celulas.push(ultCard(u)); });
+  if (vis.length && vis.length <= 4) celulas.push(anuncioNativo(nAd++));
   app.innerHTML = `<div class="cathead" style="--c:#08603F"><small>Agora na cidade</small><h1>Últimas de Presidente Prudente</h1><p>Vídeos, fotos e flashes da redação, do jeito que acontece.</p></div>
-    ${slot('tv')}
     <div class="uchips">${[['todos', 'Tudo'], ['video', '▶ Vídeos'], ['fotos', '📷 Fotos'], ['texto', 'Só texto']].map(([k, t]) => `<button data-t="${k}" class="${ultEstado.tipo === k ? 'on' : ''}">${t} · ${n(k)}</button>`).join('')}</div>
-    ${vis.length ? partes.map((p, i) => `<div class="ugrid">${p.map(ultCard).join('')}</div>${i === 0 && partes.length > 1 ? slot('tv') : ''}`).join('') : '<div class="empty">Nada por aqui ainda.</div>'}
+    ${vis.length ? `<div class="ugrid">${celulas.join('')}</div>` : '<div class="empty">Nada por aqui ainda.</div>'}
     ${l.length > ultEstado.qtd ? '<button class="btn more-btn" id="umais">Carregar mais</button>' : ''}
     ${vis.length ? slot('tv') : ''}
     ${assineBox('ultimas')}`;
   document.querySelectorAll('.uchips [data-t]').forEach(b => b.onclick = () => { ultEstado.tipo = b.dataset.t; ultEstado.qtd = ULT_PAG; ultDesenha(); });
   const m = $('#umais'); if (m) m.onclick = () => { ultEstado.qtd += ULT_PAG; ultDesenha(); };
   Midia.hidrata(app);
+  uadObserva(app);
 }
 
 /* visualizador: itens = [{titulo, texto, local, data, video, fotos, id?}] */
@@ -281,6 +284,7 @@ function rota() {
   const [, a, b] = location.hash.split('/');
   document.title = 'Portal Grande Prudente';
   document.querySelectorAll('#menu a').forEach(x => x.classList.toggle('on', (a === 'categoria' && x.dataset.c === b) || (a === 'ultimas' && x.dataset.c === 'ultimas')));
+  $('#topad').hidden = a === 'ultimas';   // na página de vídeos o conteúdo vem primeiro, sem banner no topo
   if (a !== 'ultimas') { app.dataset.pg = ''; uvFechar(); }
   if (!(a === 'ultimas' && app.dataset.pg === 'ultimas')) window.scrollTo(0, 0);
   if (a === 'categoria') categoria(b);

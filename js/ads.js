@@ -104,6 +104,39 @@ function slot(id, cls = '') {
   return `<div class="advw ${cls}" data-esp="${id}"><span class="adv-tag">Publicidade</span><div class="slot s${size}" data-rot="0">${lista.map((a, i) => criativo(size, a).replace('class="cr', `class="cr${i === 0 ? ' on' : ''}`)).join('')}</div></div>`;
 }
 
+/* ---------- anúncio NATIVO no feed (padrão das grandes plataformas) ----------
+   Mesmo formato dos cards de vídeo (9:14), com avatar e nome do anunciante, selo "Patrocinado" e botão de ação.
+   A impressão só é contada quando pelo menos metade do card aparece na tela. */
+function criativoNativo(a, pos = 0) {
+  const e = esc;
+  if (a.house) {
+    return `<a class="ucard uad house" href="#" data-ad data-adid="casa" data-pos="${pos}" style="--c1:${a.c1};--c2:${a.c2};--ac:#FFCC29;--acfg:#08311f" aria-label="Espaço publicitário: anuncie aqui">
+      <div class="uad-top"><span class="uad-av"><img src="img/simbolo.svg" alt=""></span><span class="uad-nm"><b>Grande Prudente</b><small>Espaço publicitário</small></span></div>
+      <div class="uad-body"><h3>Divulgue sua marca aqui</h3><p>Sua empresa diante de quem acompanha a cidade todos os dias.</p></div>
+      <span class="uad-cta">Falar no WhatsApp <i>›</i></span></a>`;
+  }
+  const m = a.modelo || {}, sty = `--c1:${m.c1 || '#0f2747'};--c2:${m.c2 || '#1f4e8c'};--ac:${m.ac || '#ffd25e'};--acfg:${corTexto(m.ac || '#ffd25e')}`;
+  const img = a.b300 || a.b728 || '';
+  return `<a class="ucard uad${img ? ' com-img' : ''}" href="#" data-ad data-adid="${e(a.id)}" data-pos="${pos}" style="${sty}" aria-label="Patrocinado: ${e(a.nome)}">
+    ${img ? `<div class="uimg" style="background-image:url('${e(img)}')"></div>` : ''}
+    <div class="uad-top"><span class="uad-av">${e(m.ic || '★')}</span><span class="uad-nm"><b>${e(a.nome)}</b><small>Patrocinado</small></span></div>
+    <div class="uad-body"><h3>${e(m.t || m.lema || a.nome)}</h3><p>${e(m.sub || m.lema || '')}</p></div>
+    <span class="uad-cta">${e(m.cta || 'Saiba mais')} <i>›</i></span></a>`;
+}
+/* escolhe o anunciante da posição n (rodízio entre os ativos do espaço "tv"; sem anunciante, mostra o espaço da casa) */
+function anuncioNativo(n) {
+  const l = Ads.doEspaco('tv');
+  return criativoNativo(l.length ? l[n % l.length] : CASAS[n % CASAS.length], n);
+}
+let _uadIO; const _uadContado = new Set();   // uma impressão por anúncio e posição a cada visita (redesenhar a grade não conta de novo)
+function contaUad(el) { const k = el.dataset.adid + ":" + (el.dataset.pos || 0); if (_uadContado.has(k)) return; _uadContado.add(k); Ads.conta(el.dataset.adid, "imp"); }
+function uadObserva(raiz = document) {
+  const novos = raiz.querySelectorAll('.uad[data-adid]:not([data-v])');
+  if (!('IntersectionObserver' in window)) { novos.forEach(el => { el.dataset.v = '1'; contaUad(el); }); return; }
+  _uadIO ||= new IntersectionObserver((es, ob) => es.forEach(en => { if (en.isIntersecting) { ob.unobserve(en.target); contaUad(en.target); } }), { threshold: .5 });
+  novos.forEach(el => { el.dataset.v = '1'; _uadIO.observe(el); });
+}
+
 /* ---------- rodízio a cada 3 segundos, contagem e cliques ---------- */
 const reduzMov = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function contaNovos() {   // conta a primeira exibição de cada espaço recém-desenhado
