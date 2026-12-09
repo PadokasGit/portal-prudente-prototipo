@@ -18,10 +18,10 @@ const dataCurta = d => new Date(d).toLocaleString('pt-BR', { dateStyle: 'short',
 /* ---------- login ---------- */
 function telaLogin() {
   root.innerHTML = `<div class="loginbg"><form class="login" id="lf">
-    <span class="logo"><img src="img/logo-cor.svg" alt="Grande Prudente"></span><p class="s">Painel do editor</p>
+    <span class="logo"><img src="img/logo-cor.svg" alt="Grande Prudente"></span>
     <label for="s">Senha</label><input type="password" id="s" autofocus autocomplete="current-password">
     <button class="btn grad">Entrar</button><p class="err" id="er"></p>
-    <p class="hint" style="margin-top:6px">Demonstração: a senha é <b>prudente</b>.</p></form></div>`;
+    <p class="hint">Sugestão de senha por enquanto: <b>prudente</b></p></form></div>`;
   $('#lf').onsubmit = e => {
     e.preventDefault();
     if ($('#s').value === SENHA_DEMO) { sessionStorage.setItem('admin', '1'); ir('dash'); }

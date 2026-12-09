@@ -6,7 +6,7 @@
 <title>Painel do editor — Grande Prudente</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
-<link rel="stylesheet" href="css/style.css?v=202612091602">
+<link rel="stylesheet" href="css/style.css?v=202612091603">
 <style>
 body{background:var(--bg)}
 /* layout */
@@ -207,8 +207,13 @@ table.esp td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align
 .loginbg::before,.loginbg::after{content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.55}
 .loginbg::before{width:420px;height:420px;background:#FFCC29;top:-120px;left:-100px}
 .loginbg::after{width:480px;height:480px;background:#12a066;bottom:-160px;right:-120px}
-.login{position:relative;z-index:1;background:#fff;border-radius:28px;padding:38px 34px;width:100%;max-width:400px;box-shadow:var(--sh2)}
-.login .logo img{height:76px;width:auto;margin-bottom:10px}
+.login{position:relative;z-index:1;background:#fff;border-radius:30px;padding:48px 44px 40px;width:100%;max-width:480px;box-shadow:var(--sh2)}
+.login .logo{display:flex;justify-content:center;margin-bottom:34px}
+.login .logo img{height:104px;width:auto}
+.login label{font-size:.88rem}
+.login input{padding:15px 16px;font-size:1.05rem}
+.login .hint{text-align:center;margin-top:18px;font-size:.88rem}
+.login .err{text-align:center}
 .login p.s{color:var(--muted);margin-bottom:22px;font-size:.92rem}
 .login label{font-weight:700;font-size:.8rem;display:block;margin-bottom:6px}
 .login .btn{width:100%;margin-top:16px;padding:14px}
@@ -238,13 +243,13 @@ table.esp td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align
 <body>
 <div id="root"></div>
 <div class="toast" id="toast"></div>
-<script src="js/store.js?v=202612091602"></script>
-<script src="js/midia.js?v=202612091602"></script>
-<script src="js/assinantes.js?v=202612091602"></script>
-<script src="js/ads.js?v=202612091602"></script>
-<script src="js/admin.js?v=202612091602"></script>
-<script src="js/admin-anuncios.js?v=202612091602"></script>
-<script src="js/admin-midia.js?v=202612091602"></script>
-<script src="js/admin-assinantes.js?v=202612091602"></script>
+<script src="js/store.js?v=202612091603"></script>
+<script src="js/midia.js?v=202612091603"></script>
+<script src="js/assinantes.js?v=202612091603"></script>
+<script src="js/ads.js?v=202612091603"></script>
+<script src="js/admin.js?v=202612091603"></script>
+<script src="js/admin-anuncios.js?v=202612091603"></script>
+<script src="js/admin-midia.js?v=202612091603"></script>
+<script src="js/admin-assinantes.js?v=202612091603"></script>
 </body>
 </html>
