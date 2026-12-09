@@ -78,12 +78,21 @@ function corpoLimpo(raw) {
   return texto.length >= 200 ? h : '';
 }
 
+/* alguns feeds (G1) abrem a descrição com a legenda e o crédito da foto, cada um em sua linha: tira essas linhas curtas do começo */
+function resumoSemLegenda(raw) {
+  const txt = decode(decode(String(raw || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')).replace(/<[^>]+>/g, ' '));
+  const linhas = txt.split(/\r?\n/).map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  let i = 0;
+  while (i < Math.min(3, linhas.length - 1) && linhas[i].length < 90 && !/[.!?:”"]$/.test(linhas[i])) i++;
+  return linhas.slice(i).join(' ').replace(/\s+/g, ' ').trim();
+}
+
 function parse(xml, fonte) {
   const itens = xml.match(/<item[\s>][\s\S]*?<\/item>/gi) || [];
   return itens.map((it, i) => {
     const titulo = semTags(tag(it, 'title'));
     let link = semTags(tag(it, 'link')) || attr(it, 'link', 'href');
-    const resumoBruto = semTags(tag(it, 'description') || tag(it, 'content:encoded'));
+    const resumoBruto = resumoSemLegenda(tag(it, 'description') || tag(it, 'content:encoded'));
     const d = tag(it, 'pubDate') || tag(it, 'dc:date') || tag(it, 'published');
     const dt = new Date(semTags(d));
     const corpo = fonte.textoCompleto ? corpoLimpo(tag(it, 'content:encoded') || tag(it, 'description')) : '';
@@ -146,7 +155,7 @@ async function baixa(f) {
       const score = (fontes.length - 1) * 2 + posicao * 1.2 + Math.max(0, IDADE_MAX_H - idadeH) / IDADE_MAX_H;
       return {
         id: require('crypto').createHash('md5').update(rep.link).digest('hex').slice(0, 10),
-        titulo: corta(rep.titulo, 170), resumo: corta(rep.resumo.replace(/^.{0,3}\s*—\s*/, ''), 200),
+        titulo: corta(rep.titulo, 170), resumo: corta(rep.resumo.replace(/^.{0,3}\s*—\s*/, ''), 200), resumoLongo: corta(rep.resumo.replace(/^.{0,3}\s*—\s*/, ''), 600),
         link: rep.link, fonte: rep.fonte.nome, fonteId: rep.fonte.id, escopo,
         data: rep.data.toISOString(), imagem: rep.imagem, corpo: rep.corpo || '',
         alta: fontes.length >= 2, tambem: fontes.filter(n => n !== rep.fonte.nome), score: +score.toFixed(3),

@@ -74,9 +74,7 @@ const Externas = {
     const completo = !!x.corpo;
     const corpo = completo
       ? `<div class="body">${corpoComAnuncios(limpaHtml(x.corpo))}</div>`
-      : `<div class="body">${x.resumo ? `<p>${esc(x.resumo)}</p>` : ''}</div>
-         <div class="xt-cont"><p>Esta é uma chamada da matéria publicada por <b>${esc(x.fonte)}</b>. Para ler o texto completo, continue no site de origem.</p>
-         <a class="btn" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer nofollow">Continuar lendo no ${esc(x.fonte)} ↗</a></div>`;
+      : `<div class="body"><p class="xt-resumo-tag">Resumo</p>${(x.resumoLongo || x.resumo) ? `<p>${esc(x.resumoLongo || x.resumo)}</p>` : ''}</div>`;
     const foto = this.MOSTRAR_FOTOS && this.ok(x.imagem)
       ? `<figure class="xt-fig"><img src="${esc(x.imagem)}" alt="" referrerpolicy="no-referrer" onerror="this.closest('figure').remove()"><figcaption>${x.fonte === 'Agência Brasil' ? 'Foto: Agência Brasil' : 'Imagem: ' + esc(x.fonte)}</figcaption></figure>` : '';
     const tb = (x.tambem || []).length ? `<span>Também noticiado por: ${x.tambem.map(esc).join(', ')}</span>` : '';
@@ -89,7 +87,7 @@ const Externas = {
       ${slot('e02')}
       ${corpo}
       <div class="xt-cred xt-cred-fim"><span class="xt-cred-ic">📰</span>
-        <div><b>Fonte: ${esc(x.fonte)}</b><small>Publicado originalmente em ${dataTxt}. ${completo ? 'Reproduzido com crédito à fonte.' : 'Exibida em forma de chamada.'} Os direitos pertencem ao veículo citado.</small></div>
+        <div><b>Fonte: ${esc(x.fonte)}</b><small>Publicado originalmente em ${dataTxt}. ${completo ? 'Reproduzido com crédito à fonte.' : 'Resumo da notícia.'} Os direitos pertencem ao veículo citado.</small></div>
         <a class="xt-cred-btn" href="${esc(x.link)}" target="_blank" rel="noopener noreferrer nofollow">Ver no original ↗</a></div>
       ${assineBox('materia')}
       <div class="share"><a target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(x.titulo)}%20${url}">WhatsApp</a><a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${url}">Facebook</a></div>
