@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jornal Grande Prudente — edição do dia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/jornal.css">
+</head>
+<body class="np">
+<div class="np-bar" id="np-bar">
+  <a class="np-logo" href="index.html" title="Voltar ao portal"><img src="img/logo-branca.svg" alt="Grande Prudente"></a>
+  <div class="np-info" id="np-info">Edição do dia</div>
+  <div class="np-acts">
+    <button id="np-zm" title="Diminuir">−</button><button id="np-zp" title="Aumentar">+</button>
+    <button id="np-paper" aria-pressed="true" title="Liga ou desliga a textura sutil do papel">Textura do papel: ligada</button>
+    <button class="np-print" id="np-print">🖨 Imprimir / Salvar em PDF</button>
+    <a href="admin.html" class="np-back">← Painel</a>
+  </div>
+</div>
+<main class="np-sheets" id="np-root"></main>
+<script src="js/store.js"></script>
+<script src="js/ads.js"></script>
+<script src="js/vendor/qrcode.js"></script>
+<script src="js/jornal.js"></script>
+</body>
+</html>
