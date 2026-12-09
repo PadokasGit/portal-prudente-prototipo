@@ -124,8 +124,8 @@ const assineBox = origem => `<section class="assine" data-origem="${origem}">
   <div class="as-t"><span class="as-k">100% grátis</span><h3>Receba as notícias de Presidente Prudente no seu celular</h3><p>Informe seu WhatsApp ou e-mail, escolha o que quer receber e pronto. Você sai quando quiser.</p></div>
   <form class="as-f" novalidate>
     <input name="nome" type="hidden" value="">
-    <label class="as-l" for="as-contato-${origem}">Seu WhatsApp (com DDD) ou e-mail</label>
-    <input id="as-contato-${origem}" name="contato" type="text" inputmode="email" placeholder="Ex.: 18 99999-9999" autocomplete="off">
+    <div class="as-campo"><label class="as-l" for="as-contato-${origem}">Seu WhatsApp (com DDD) ou e-mail</label>
+    <input id="as-contato-${origem}" name="contato" type="text" inputmode="email" placeholder="Ex.: 18 99999-9999" autocomplete="off"></div>
     <div class="as-o">
       <label><input type="checkbox" name="alertas" checked><span><b>⚡ Avisos de última hora</b><small>Só quando acontecer algo importante</small></span></label>
       <label><input type="checkbox" name="jornal" checked><span><b>📰 Jornal do dia em PDF</b><small>Para ler e compartilhar</small></span></label>

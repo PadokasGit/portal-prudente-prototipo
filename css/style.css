@@ -545,3 +545,32 @@ body.rolou nav.cats .mn a i{display:none}
 .as-f .btn{padding:15px;font-size:1.02rem}
 .as-c{font-size:.73rem;opacity:.9}
 @media(max-width:800px){.assine{grid-template-columns:1fr;padding:24px 18px;gap:20px}}
+
+/* ---------- quadro de cadastro na horizontal, ocupando toda a largura do texto ---------- */
+.assine{container-type:inline-size;display:block;width:100%;padding:26px 30px}
+.assine::after{width:200px;height:200px;right:-60px;top:-80px}
+.as-t{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;margin-bottom:16px;position:relative;z-index:1}
+.as-t h3{flex:1 1 320px;margin:0;font-size:clamp(1.25rem,2.2vw,1.65rem)}
+.as-t p{flex:1 1 100%;margin:0;font-size:.95rem}
+.as-f{display:grid;grid-template-columns:1fr;background:rgba(255,255,255,.1);padding:16px}
+.as-campo{display:grid;gap:6px;min-width:0}
+.as-o{grid-template-columns:1fr 1fr}
+.as-c{grid-column:1/-1}
+.as-m{grid-column:1/-1;margin:0}
+.as-m:empty{display:none}
+@container (min-width:640px){
+  .as-f{grid-template-columns:minmax(0,1.25fr) minmax(0,1.35fr) auto;align-items:end;gap:12px 14px}
+  .as-o{grid-template-columns:1fr;gap:6px}
+  .as-o label{padding:8px 12px}
+  .as-f .btn{align-self:end;padding:15px 26px;white-space:nowrap}
+  .as-t{flex-wrap:nowrap}
+  .as-t p{flex:1 1 40%}
+  .as-t h3{flex:1 1 55%}
+}
+.as-k{white-space:nowrap;flex:none}
+@container (min-width:640px){
+  .as-t h3{flex:1 1 0;font-size:1.3rem;line-height:1.2}
+  .as-t p{flex:0 1 270px;font-size:.88rem;line-height:1.4}
+  .as-o label small{display:none}
+  .as-o label span{gap:0}
+}
