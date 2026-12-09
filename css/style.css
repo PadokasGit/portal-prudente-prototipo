@@ -178,6 +178,11 @@ aside h2.sec{font-size:1.2rem;margin-bottom:12px}
 .cathead small{text-transform:uppercase;letter-spacing:.14em;font-weight:700;font-size:.72rem;opacity:.85}
 .cathead h1{font-family:var(--serif);font-size:clamp(2rem,5vw,3.2rem);font-weight:800;letter-spacing:-.03em;line-height:1.05}
 .cathead p{opacity:.9;margin-top:6px}
+/* variação sem bloco colorido: fundo branco/limpo, título grande escuro (página de vídeos) */
+.cathead.sem-fundo{background:none;box-shadow:none;border-radius:0;color:var(--ink);padding:8px 0 6px;overflow:visible;margin-bottom:22px}
+.cathead.sem-fundo::after{display:none}
+.cathead.sem-fundo small{color:var(--brand);opacity:1}
+.cathead.sem-fundo p{color:var(--muted);opacity:1;margin-top:8px}
 .feature{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center;background:var(--card);border-radius:26px;padding:16px;box-shadow:var(--sh);margin-bottom:26px}
 .feature h2{font-family:var(--serif);font-size:clamp(1.5rem,2.6vw,2.2rem);line-height:1.1;font-weight:800;letter-spacing:-.025em;margin:12px 0 8px}
 .feature p{color:var(--muted)}

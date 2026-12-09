@@ -157,7 +157,7 @@ function ultDesenha() {
   const celulas = []; let nAd = 0;
   vis.forEach((u, i) => { if (i === 4 || (i > 4 && (i - 4) % 8 === 0)) celulas.push(anuncioNativo(nAd++)); celulas.push(ultCard(u)); });
   if (vis.length && vis.length <= 4) celulas.push(anuncioNativo(nAd++));
-  app.innerHTML = `<div class="cathead" style="--c:#08603F"><small>Agora na cidade</small><h1>Últimas de Presidente Prudente</h1><p>Vídeos, fotos e flashes da redação, do jeito que acontece.</p></div>
+  app.innerHTML = `<div class="cathead sem-fundo" style="--c:#08603F"><small>Agora na cidade</small><h1>Últimas de Presidente Prudente</h1><p>Vídeos, fotos e flashes da redação, do jeito que acontece.</p></div>
     <div class="uchips">${[['todos', 'Tudo'], ['video', '▶ Vídeos'], ['fotos', '📷 Fotos'], ['texto', 'Só texto']].map(([k, t]) => `<button data-t="${k}" class="${ultEstado.tipo === k ? 'on' : ''}">${t} · ${n(k)}</button>`).join('')}</div>
     ${vis.length ? `<div class="ugrid">${celulas.join('')}</div>` : '<div class="empty">Nada por aqui ainda.</div>'}
     ${l.length > ultEstado.qtd ? '<button class="btn more-btn" id="umais">Carregar mais</button>' : ''}
