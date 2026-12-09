@@ -28,16 +28,16 @@ button{font:inherit;cursor:pointer}
 .search input{border:0;background:transparent;padding:8px 14px;font:inherit;font-size:.9rem;width:230px;outline:0}
 .search button{border:0;background:var(--grad);color:#fff;border-radius:99px;width:38px;height:38px}
 nav.cats{background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
-nav.cats .wrap{display:flex;align-items:center;padding-top:9px;padding-bottom:9px;transition:max-width .25s}
+nav.cats .wrap{display:flex;align-items:center;padding-top:9px;padding-bottom:9px}
 nav.cats .mn{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
 /* logo compacta (uma linha): só aparece depois que o cabeçalho grande sai da tela */
-nav.cats .minilogo{flex:none;display:block;line-height:0;padding:0;border-radius:0;background:none;max-width:0;opacity:0;overflow:hidden;margin-right:0;transition:max-width .3s ease,opacity .25s ease,margin .3s ease;pointer-events:none}
+nav.cats .minilogo{flex:none;display:block;line-height:0;padding:0;border-radius:0;background:none;max-width:0;opacity:0;overflow:hidden;margin-right:0;pointer-events:none}
 nav.cats .minilogo img{height:28px;width:auto;display:block}
 body.rolou nav.cats .wrap{max-width:1400px}
 body.rolou nav.cats .mn{gap:2px}
 body.rolou nav.cats .mn a{padding:8px 10px;font-size:.82rem;gap:6px}
 nav.cats .minilogo:hover{background:none}
-body.rolou nav.cats .minilogo{max-width:230px;opacity:1;margin-right:16px;pointer-events:auto}
+body.rolou nav.cats .minilogo{max-width:230px;opacity:1;margin-right:16px;pointer-events:auto;transition:max-width .3s ease,opacity .25s ease,margin .3s ease}  /* animação só na descida; ao subir some na hora */
 @media(max-width:640px){nav.cats .minilogo img{height:22px}body.rolou nav.cats .minilogo{max-width:170px;margin-right:10px}}
 nav.cats a{padding:8px 15px;font-weight:600;font-size:.86rem;white-space:nowrap;border-radius:99px;color:#1f3a30;display:flex;align-items:center;gap:7px;transition:.15s}
 nav.cats a i{width:8px;height:8px;border-radius:50%;background:var(--c,var(--brand))}
