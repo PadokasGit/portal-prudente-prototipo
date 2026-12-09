@@ -57,7 +57,8 @@ function shell(ativo, conteudo) {
   $('#imp').onchange = e => {
     const f = e.target.files[0]; if (!f) return;
     f.text().then(t => {
-      try { const d = JSON.parse(t); if (!Array.isArray(d)) throw 0; if (confirm(`Substituir as matérias atuais por ${d.length} do backup?`)) { Store.save(d); ir('lista'); aviso('Backup restaurado'); } }
+      try { const d = JSON.parse(t); if (!Array.isArray(d)) throw 0; const ok = d.map(materiaSegura).filter(Boolean); if (!ok.length) throw 0; const ign = d.length - ok.length; if (confirm(`Substituir as matérias atuais por ${ok.length} do backup?` + (ign ? `
+(${ign} registro(s) inválido(s) serão ignorados.)` : ''))) { Store.save(ok); ir('lista'); aviso('Backup restaurado'); } }
       catch { aviso('Arquivo inválido', true); }
     });
   };

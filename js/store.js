@@ -61,13 +61,59 @@ function quando(d) {
   if (min < 2880) return 'ontem';
   return fmtData(d);
 }
+/* Sanitizador por LISTA DE PERMITIDOS: só as tags abaixo sobrevivem e nenhum atributo é mantido, exceto o endereço
+   de links (http, https ou mailto). Tags desconhecidas são "abertas" (o texto fica, a tag some); script, estilo, formulário,
+   iframe etc. são descartados inteiros. O texto é lido num documento inerte (DOMParser), então nada executa durante a limpeza. */
+const HTML_OK = new Set(['P', 'BR', 'STRONG', 'B', 'EM', 'I', 'U', 'H2', 'H3', 'H4', 'UL', 'OL', 'LI', 'BLOCKQUOTE', 'A', 'DIV', 'SPAN']);
+const HTML_DESCARTA = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'NOSCRIPT', 'TEMPLATE', 'FORM', 'INPUT', 'BUTTON', 'TEXTAREA', 'SELECT', 'SVG', 'MATH', 'LINK', 'META', 'BASE', 'TITLE', 'HEAD']);
+function urlSegura(v) {
+  const u = String(v || '').replace(/[\u0000- \u007f-\u009f]+/g, '');   // tira espaços e caracteres de controle usados para disfarçar o esquema
+  return /^(https?:|mailto:)/i.test(u) ? u : '';
+}
 function limpaHtml(html) {
-  const doc = new DOMParser().parseFromString(html || '', 'text/html');
-  doc.querySelectorAll('script,iframe,object,embed,style').forEach(n => n.remove());
-  doc.querySelectorAll('*').forEach(n => [...n.attributes].forEach(a => {
-    if (/^on/i.test(a.name) || /^\s*javascript:/i.test(a.value)) n.removeAttribute(a.name);
-  }));
-  return doc.body.innerHTML;
+  const doc = new DOMParser().parseFromString(String(html || ''), 'text/html');
+  const dest = document.implementation.createHTMLDocument('');
+  const saida = dest.createElement('div');
+  const copia = (de, para) => {
+    de.childNodes.forEach(n => {
+      if (n.nodeType === 3) { para.appendChild(dest.createTextNode(n.nodeValue)); return; }   // texto
+      if (n.nodeType !== 1) return;                                                           // comentários etc. somem
+      const tag = n.nodeName.toUpperCase();
+      if (HTML_DESCARTA.has(tag)) return;
+      if (!HTML_OK.has(tag)) { copia(n, para); return; }                                      // tag desconhecida: fica só o conteúdo
+      const el = dest.createElement(tag.toLowerCase());
+      if (tag === 'A') {
+        const h = urlSegura(n.getAttribute('href'));
+        if (h) { el.setAttribute('href', h); el.setAttribute('target', '_blank'); el.setAttribute('rel', 'noopener noreferrer nofollow'); }
+      }
+      copia(n, el); para.appendChild(el);
+    });
+  };
+  copia(doc.body, saida);
+  return saida.innerHTML;
+}
+/* valida e limpa um registro de matéria vindo de fora (backup importado). Devolve null se não servir. */
+function materiaSegura(m) {
+  if (!m || typeof m !== 'object' || Array.isArray(m)) return null;
+  const txt = (v, max) => (typeof v === 'string' ? v : '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').slice(0, max);
+  const id = Number(m.id), titulo = txt(m.titulo, 300).trim();
+  if (!Number.isFinite(id) || !titulo) return null;
+  const dt = new Date(m.data);
+  const img = typeof m.imagem === 'string' ? m.imagem.trim() : '';
+  const imgOk = /^https?:\/\//i.test(img) || /^img\/[\w./-]+$/i.test(img) || /^data:image\/(png|jpe?g|webp|gif);base64,[a-z0-9+/=]+$/i.test(img);
+  return {
+    ...m,   // mantém campos extras usados pelo portal, mas os conhecidos abaixo são sempre revalidados
+    id, titulo,
+    subtitulo: txt(m.subtitulo, 500), autor: txt(m.autor, 120),
+    categoria: CATS.some(c => c.slug === m.categoria) ? m.categoria : 'geral',
+    status: m.status === 'rascunho' ? 'rascunho' : 'publicado',
+    destaque: !!m.destaque,
+    views: Number.isFinite(+m.views) && +m.views >= 0 ? Math.floor(+m.views) : 0,
+    data: isNaN(dt) ? new Date().toISOString() : dt.toISOString(),
+    imagem: imgOk ? img : '',
+    url: /^https?:\/\//i.test(m.url || '') ? m.url : '',
+    corpo: limpaHtml(m.corpo),
+  };
 }
 const resumo = m => m.subtitulo || (m.corpo || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 140) + '…';
 const tempoLeitura = m => Math.max(1, Math.round((m.corpo || '').replace(/<[^>]+>/g, ' ').split(/\s+/).length / 200));
